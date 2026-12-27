@@ -450,8 +450,9 @@ body > .bottom-bar {
 
 /* ── Homepage: newest fragments GIF above the wordmark ── */
 .newest {
-  display: block;
-  width: fit-content;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
   margin: 0 auto 4rem;
   opacity: 0;
   transition: opacity 1.8s ease;
@@ -465,8 +466,40 @@ body > .bottom-bar {
   transition: none;
 }
 
+.newest a {
+  position: relative;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.newest .motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+
+.newest a.playing .motion {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .newest a:hover {
+    transform: translateY(-0.4rem) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newest a, .newest a:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .newest img {
   display: block;
-  height: clamp(9rem, 28vh, 15rem);
-  width: auto;
+  width: min(12rem, 22.4vh, calc((100vw - 5.5rem) / 3));
+  height: auto;
 }

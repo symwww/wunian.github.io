@@ -234,12 +234,13 @@ The site has almost no interaction. This is intentional.
 - W menu and its white mask (opacity fade, no movement)
 - Page edge tension: the browser's native bounce, as on apple.com. Do not imitate it in JavaScript or set `overscroll-behavior` on the page
 - Year filter button toggle (instant DOM filter, no animation)
+- Homepage covers: three small still covers above the wordmark, each linking to its page. On hover (cursor devices only) a fast preview GIF fades in over the still (0.18s) and the cover lifts 0.4rem and scales to 1.06 (0.35s ease out). Phones and reduced motion keep the still. Files live in `image/home/` as `[slug].jpg` (still) and `[slug].gif` (preview, 0.35s per slide, starting after the cover)
 
 **What does not exist and should not be added:**
 - Page transitions or route animations
 - Image lightboxes or carousels
 - Scroll-triggered animations
-- Hover effects that transform, scale, or move elements
+- Hover effects that transform, scale, or move elements (only exception: the homepage covers above)
 - Loading spinners or skeleton screens
 - Tooltips
 - Dropdown menus other than the W menu

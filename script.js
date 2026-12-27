@@ -8,7 +8,29 @@ function markIntroSeen() {
   try { localStorage.setItem(INTRO_KEY, '1'); } catch {}
 }
 
+// Homepage covers: still until hovered, then a fast preview GIF fades in over it.
+function hoverMotion(img) {
+  const link = img.closest('a');
+  const motion = document.createElement('img');
+  motion.className = 'motion';
+  motion.alt = '';
+  motion.setAttribute('aria-hidden', 'true');
+  motion.src = img.dataset.motion;
+  link.appendChild(motion);
+  let n = 0;
+  link.addEventListener('mouseenter', () => {
+    motion.src = img.dataset.motion + '#' + (n++);
+    link.classList.add('playing');
+  });
+  link.addEventListener('mouseleave', () => link.classList.remove('playing'));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('img[data-motion]').forEach(hoverMotion);
+  }
+
+
   const unian = document.querySelector('.unian');
   if (unian) {
     const intro = document.querySelector('.intro');

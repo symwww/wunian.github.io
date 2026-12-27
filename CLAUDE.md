@@ -92,7 +92,7 @@ wunian.site/
 - `border-radius` on anything
 - `box-shadow` / `drop-shadow`
 - Animations beyond homepage wordmark reveal and opacity transitions
-- Hover states that move or transform elements
+- Hover states that move or transform elements (only exception: the homepage cover previews)
 - Dropdown menus other than the W menu
 - Any SaaS/portfolio-template aesthetic (cards, grid thumbnails, tags, CTAs)
 
