@@ -110,3 +110,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// ── Click tracking (GoatCounter events, no cookies) ──
+// Each click is counted as an event named after where it happened and where it goes.
+function trackEvent(name) {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: name, title: name, event: true });
+  }
+}
+
+function pagePath(url) {
+  return url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/';
+}
+
+document.addEventListener('click', e => {
+  const play = e.target.closest('#playBtn');
+  if (play) {
+    if (play.textContent.trim() === 'Play') {
+      const track = document.querySelector('.track-item.active');
+      trackEvent('audio: ' + (track ? track.dataset.src.split('/').pop() : 'play'));
+    }
+    return;
+  }
+
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const url = new URL(a.href, location.href);
+  const to = url.host === location.host ? pagePath(url) : url.host + url.pathname;
+  let where = 'link';
+  if (a.closest('.newest')) where = 'home cover';
+  else if (a.closest('.intro nav')) where = 'home nav';
+  else if (a.closest('.w-nav')) where = 'w menu';
+  else if (url.host !== location.host) where = 'outbound';
+  else if (a.closest('.article-list')) where = 'list';
+  else if (a.closest('.reading-nav')) where = 'next/prev';
+  trackEvent(where + ': ' + pagePath(location) + ' → ' + to);
+}, true);
