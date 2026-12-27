@@ -447,3 +447,26 @@ body > .bottom-bar {
   .w-nav,
   .w-nav.open { --w-time: 0s; --w-hover: 0s; }
 }
+
+/* ── Homepage: newest fragments GIF above the wordmark ── */
+.newest {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 2.5rem;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.newest.visible {
+  opacity: 1;
+}
+
+.intro.skip .newest {
+  transition: none;
+}
+
+.newest img {
+  display: block;
+  height: clamp(9rem, 28vh, 15rem);
+  width: auto;
+}

@@ -13,16 +13,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (unian) {
     const intro = document.querySelector('.intro');
     const nav   = intro.querySelector('nav');
+    const newest = intro.querySelector('.newest');
 
     if (introSeen()) {
       intro.classList.add('skip');
       unian.classList.add('visible');
       nav.classList.add('visible');
+      if (newest) newest.classList.add('visible');
     } else {
       setTimeout(() => {
         unian.classList.add('visible');
         markIntroSeen();
-        setTimeout(() => nav.classList.add('visible'), 1800);
+        setTimeout(() => {
+          nav.classList.add('visible');
+          if (newest) newest.classList.add('visible');
+        }, 1800);
       }, 1200);
     }
   }
